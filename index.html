@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BusGo — Book Bus Tickets Online</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">🚌</span>
+      <span class="brand-name">BusGo</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#results-section">Buses</a></li>
+      <li><a href="#" id="myBookingsBtn">My Bookings</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg-shapes">
+      <div class="shape s1"></div>
+      <div class="shape s2"></div>
+      <div class="shape s3"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-tag">🎉 Book Now, Save More</p>
+      <h1 class="hero-title">Travel Smarter,<br/><span>Go Further</span></h1>
+      <p class="hero-sub">Search from 5000+ bus routes across India.</p>
+
+      <div class="search-card" id="searchCard">
+        <div class="search-row">
+          <div class="search-field">
+            <label><i class="fa fa-map-marker-alt"></i> From</label>
+            <select id="fromCity">
+              <option value="">Select City</option>
+              <option>Mumbai</option><option>Delhi</option>
+              <option>Bangalore</option><option>Chennai</option>
+              <option>Hyderabad</option><option>Pune</option>
+              <option>Kolkata</option><option>Ahmedabad</option>
+              <option>Jaipur</option><option>Surat</option>
+            </select>
+          </div>
+          <button class="swap-btn" id="swapBtn" title="Swap">
+            <i class="fa fa-exchange-alt"></i>
+          </button>
+          <div class="search-field">
+            <label><i class="fa fa-map-pin"></i> To</label>
+            <select id="toCity">
+              <option value="">Select City</option>
+              <option>Mumbai</option><option>Delhi</option>
+              <option>Bangalore</option><option>Chennai</option>
+              <option>Hyderabad</option><option>Pune</option>
+              <option>Kolkata</option><option>Ahmedabad</option>
+              <option>Jaipur</option><option>Surat</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label><i class="fa fa-calendar-alt"></i> Date</label>
+            <input type="date" id="travelDate" />
+          </div>
+          <button class="search-btn" id="searchBtn">
+            <i class="fa fa-search"></i> Search Buses
+          </button>
+        </div>
+      </div>
+
+      <div class="popular-routes">
+        <span class="pop-label">Popular:</span>
+        <button class="route-chip" data-from="Mumbai" data-to="Pune">Mumbai → Pune</button>
+        <button class="route-chip" data-from="Delhi" data-to="Jaipur">Delhi → Jaipur</button>
+        <button class="route-chip" data-from="Bangalore" data-to="Chennai">Bangalore → Chennai</button>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="bus-illustration">🚌</div>
+      <div class="float-badge b1">✅ Safe Travel</div>
+      <div class="float-badge b2">📍 Live Tracking</div>
+      <div class="float-badge b3">💺 1M+ Seats</div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-banner">
+    <div class="stat-item"><span class="stat-num">5000+</span><span class="stat-label">Routes</span></div>
+    <div class="stat-item"><span class="stat-num">500+</span><span class="stat-label">Operators</span></div>
+    <div class="stat-item"><span class="stat-num">2M+</span><span class="stat-label">Happy Travellers</span></div>
+    <div class="stat-item"><span class="stat-num">98%</span><span class="stat-label">On-Time Rate</span></div>
+  </section>
+
+  <!-- BUS RESULTS -->
+  <section class="results-section hidden" id="results-section">
+    <div class="results-header">
+      <div class="results-title-block">
+        <h2 id="resultsTitle">Available Buses</h2>
+        <span id="resultsCount" class="results-count"></span>
+      </div>
+      <div class="filters">
+        <span class="filter-label">Filter:</span>
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="AC">AC</button>
+        <button class="filter-btn" data-filter="Non-AC">Non-AC</button>
+        <button class="filter-btn" data-filter="Sleeper">Sleeper</button>
+      </div>
+      <select class="sort-select" id="sortSelect">
+        <option value="departure">Sort: Departure</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="duration">Duration</option>
+      </select>
+    </div>
+    <div class="bus-list" id="busList"></div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section" id="features">
+    <h2 class="section-title">Why Choose <span>BusGo?</span></h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feat-icon">🔒</div>
+        <h3>Secure Payments</h3>
+        <p>100% safe and encrypted transactions. Multiple payment options available.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">💺</div>
+        <h3>Seat Selection</h3>
+        <p>Choose your preferred seat with our live seat map before booking.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">📱</div>
+        <h3>E-Ticket</h3>
+        <p>Get your ticket on email & WhatsApp. No printout required!</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🔄</div>
+        <h3>Easy Cancellation</h3>
+        <p>Hassle-free cancellation with instant refund to your account.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEAT MODAL -->
+  <div class="modal-overlay hidden" id="seatModal">
+    <div class="modal seat-modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="seatBusName">Bus Name</h3>
+          <p id="seatBusRoute" class="modal-sub"></p>
+        </div>
+        <button class="close-btn" id="closeSeatModal"><i class="fa fa-times"></i></button>
+      </div>
+      <div class="modal-body seat-body">
+        <div class="seat-legend">
+          <span><span class="legend-box available"></span> Available</span>
+          <span><span class="legend-box selected"></span> Selected</span>
+          <span><span class="legend-box booked"></span> Booked</span>
+          <span><span class="legend-box ladies"></span> Ladies</span>
+        </div>
+        <div class="bus-interior">
+          <div class="driver-section">
+            <div class="steering">🚗</div>
+            <span>Driver</span>
+          </div>
+          <div class="seat-grid" id="seatGrid"></div>
+        </div>
+        <div class="selected-info">
+          <div class="selected-seats-display">
+            <span>Selected Seats:</span>
+            <span id="selectedSeatsList" class="seats-list">None</span>
+          </div>
+          <div class="price-display">
+            <span>Total Price:</span>
+            <span id="totalPriceDisplay" class="price-tag">₹0</span>
+          </div>
+        </div>
+        <button class="proceed-btn" id="proceedBtn" disabled>
+          Proceed to Passenger Details <i class="fa fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASSENGER MODAL -->
+  <div class="modal-overlay hidden" id="passengerModal">
+    <div class="modal passenger-modal">
+      <div class="modal-header">
+        <h3>Passenger Details</h3>
+        <button class="close-btn" id="closePassengerModal"><i class="fa fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="journey-summary-strip">
+          <span id="passengerRoute"></span>
+          <span id="passengerDate"></span>
+          <span id="passengerBus"></span>
+          <span id="passengerSeats"></span>
+        </div>
+        <div id="passengerForms"></div>
+        <div class="contact-section">
+          <h4><i class="fa fa-phone"></i> Contact Details</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="contactEmail" placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label>Mobile Number *</label>
+              <input type="tel" id="contactPhone" placeholder="+91 98765 43210" />
+            </div>
+          </div>
+        </div>
+        <button class="proceed-btn" id="confirmBookingBtn">
+          Confirm Booking <i class="fa fa-check"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY MODAL -->
+  <div class="modal-overlay hidden" id="summaryModal">
+    <div class="modal summary-modal">
+      <div class="summary-success">
+        <div class="success-icon">✅</div>
+        <h3>Booking Confirmed!</h3>
+        <p>Your ticket has been booked successfully.</p>
+      </div>
+      <div class="summary-body" id="summaryBody"></div>
+      <div class="summary-actions">
+        <button class="print-btn" id="downloadTicketBtn">
+          <i class="fa fa-download"></i> Download Ticket
+        </button>
+        <button class="new-booking-btn" id="newBookingBtn">
+          <i class="fa fa-plus"></i> New Booking
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MY BOOKINGS MODAL -->
+  <div class="modal-overlay hidden" id="bookingsModal">
+    <div class="modal bookings-modal">
+      <div class="modal-header">
+        <h3><i class="fa fa-ticket-alt"></i> My Bookings</h3>
+        <button class="close-btn" id="closeBookingsModal"><i class="fa fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="myBookingsList"></div>
+    </div>
+  </div>
+
+  <!-- PRINT TICKET (hidden, only shows on Ctrl+P) -->
+  <div id="printTicket" class="print-only hidden">
+    <div class="ticket-wrapper">
+      <div class="ticket-header-print">
+        <span class="brand-print">🚌 BusGo</span>
+        <span class="ticket-status-print">CONFIRMED</span>
+      </div>
+      <div id="ticketContent"></div>
+      <div class="ticket-footer-print">
+        <p>Thank you for choosing BusGo! Have a safe journey.</p>
+        <p>Support: support@busgo.in | 1800-123-4567</p>
+      </div>
+    </div>
+  </div>
+
+ 
+    </div>>
+ <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-icon">🚌</span>
+        <span class="brand-name">BusGo</span>
+        <p>India's fastest growing bus booking platform. Connecting cities, creating memories.</p>
+      </div>
+      <div class="footer-links-group">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="footer-links-group">
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Cancellation Policy</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div 
+    <div class="footer-bottom">
+       <!-- ===== ENHANCED FOOTER ===== -->
+<footer class="footer">
+
+  <!-- Newsletter Strip -->
+  <div class="footer-newsletter">
+    <div class="newsletter-content">
+      <div>
+        <h3>🎉 Get Exclusive Bus Deals!</h3>
+        <p>Subscribe for offers, alerts & travel tips straight to your inbox.</p>
+      </div>
+      <div class="newsletter-form">
+        <input type="email" id="newsletterEmail" placeholder="Enter your email address" />
+        <button onclick="subscribeNewsletter()">Subscribe 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Download Banner -->
+  <div class="footer-app-banner">
+    <div class="app-banner-content">
+      <div class="app-text">
+        <span class="app-badge">📱 NEW</span>
+        <h4>Download the BusGo App</h4>
+        <p>Book tickets faster, track buses live, get exclusive app-only discounts!</p>
+      </div>
+      <div class="app-buttons">
+        <button class="app-btn">
+          <span class="app-btn-icon">🍎</span>
+          <div>
+            <span class="app-btn-small">Download on the</span>
+            <span class="app-btn-big">App Store</span>
+          </div>
+        </button>
+        <button class="app-btn">
+          <span class="app-btn-icon">🤖</span>
+          <div>
+            <span class="app-btn-small">Get it on</span>
+            <span class="app-btn-big">Google Play</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Footer Grid -->
+  <div class="footer-top">
+
+    <!-- Brand Column -->
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <span class="brand-icon">🚌</span>
+        <span class="brand-name">BusGo</span>
+      </div>
+      <p>India's fastest growing bus booking platform. Connecting cities, creating memories since 2020.</p>
+
+      <!-- Trust Badges -->
+      <div class="trust-badges">
+        <span class="trust-badge">🔒 SSL Secured</span>
+        <span class="trust-badge">✅ RBI Certified</span>
+        <span class="trust-badge">⭐ 4.8 Rated</span>
+      </div>
+
+      <!-- Social Icons -->
+      <div class="social-links">
+        <a href="#" class="social-btn fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn tw" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-btn ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn yt" title="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="social-btn li" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <!-- Company Links -->
+    <div class="footer-links-group">
+      <h4><i class="fa fa-building"></i> Company</h4>
+      <a href="#"><i class="fa fa-chevron-right"></i> About Us</a>
+      <a href="#"><i class="fa fa-chevron-right"></i> Careers <span class="hiring-badge">Hiring!</span></a>
+      <a href="#"><i class="fa fa-chevron-right"></i> Press & Media</a>
+      <a href="#"><i class="fa fa-chevron-right"></i> Blog & Articles</a>
+      <a href="#"><i class="fa fa-chevron-right"></i> Investor Relations</a>
+      <a href="#"><i class="fa fa-chevron-right"></i> Partner With Us</a>
+    </div>
+
+    <!-- Support Links -->
+    <div class="footer-links-group">
+      <h4><i class="fa fa-headset"></i> Support</h4>
+      <a href="#"><i class="fa fa-chevron-right"></i> Help Center</a>
+      <a href="#"><i class="fa fa-chevron-right"></i> Track My Bus</a>
+      <a href="#"><i class="fa fa-chevron-right"></i> Cancellation Policy</a>
+      <a href="#"><i class="fa fa-chevron-right"></i> Refund Status</a>
+      <a href="#"><i class="fa fa-chevron-right"></i> Lost & Found</a>
+      <a href="#"><i class="fa fa-chevron-right"></i> Raise Complaint</a>
+    </div>
+
+    <!-- Popular Routes -->
+    <div class="footer-links-group">
+      <h4><i class="fa fa-route"></i> Popular Routes</h4>
+      <a href="#"><i class="fa fa-chevron-right"></i> Mumbai → Pune</a>
+      <a href="#"><i class="fa fa-chevron-right"></i> Delhi → Jaipur</a>
+      <a href="#"><i class="fa fa-chevron-right"></i> Bangalore → Chennai</a>
+      <a href="#"><i class="fa fa-chevron-right"></i> Hyderabad → Bangalore</a>
+      <a href="#"><i class="fa fa-chevron-right"></i> Mumbai → Ahmedabad</a>
+      <a href="#"><i class="fa fa-chevron-right"></i> Delhi → Agra</a>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="footer-links-group">
+      <h4><i class="fa fa-phone-alt"></i> Contact Us</h4>
+      <div class="contact-info-item">
+        <i class="fa fa-phone"></i>
+        <div>
+          <span class="contact-label">24/7 Helpline</span>
+          <span class="contact-value">1800-123-4567</span>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <i class="fa fa-envelope"></i>
+        <div>
+          <span class="contact-label">Email Support</span>
+          <span class="contact-value">support@busgo.in</span>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <i class="fab fa-whatsapp"></i>
+        <div>
+          <span class="contact-label">WhatsApp</span>
+          <span class="contact-value">+91 98765 43210</span>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <i class="fa fa-map-marker-alt"></i>
+        <div>
+          <span class="contact-label">Head Office</span>
+          <span class="contact-value">Mumbai, Maharashtra</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Payment Methods -->
+  <div class="footer-payments">
+    <span class="payment-label">We Accept:</span>
+    <div class="payment-icons">
+      <span class="pay-icon">💳 Visa</span>
+      <span class="pay-icon">💳 Mastercard</span>
+      <span class="pay-icon">📱 UPI</span>
+      <span class="pay-icon">🏦 Net Banking</span>
+      <span class="pay-icon">💰 Paytm</span>
+      <span class="pay-icon">📲 GPay</span>
+      <span class="pay-icon">💸 PhonePe</span>
+      <span class="pay-icon">💵 EMI</span>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    <div class="footer-bottom-left">
+      <p>© 2025 BusGo Technologies Pvt. Ltd. All rights reserved. Made with ❤️ in India 🇮🇳</p>
+    </div>
+    <div class="footer-bottom-links">
+      <a href
+      <p>© 2025 BusGo. All rights reserved. Made with ❤️ for India</p>
+    </div>
+  </footerclass="footer-links-group">
+        <h4>Follow Us</h4>
+        <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+        <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+        <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+      </div>
+  <div class="toast hidden" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
